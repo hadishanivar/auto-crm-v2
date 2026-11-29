@@ -49,3 +49,5 @@ nsis:
 
 portable:
   artifactName: "${productName}-${version}-portable.${ext}"
+npmRebuild: false
+nodeGypRebuild: false
