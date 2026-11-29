@@ -23,6 +23,9 @@ extraResources:
 asar: true
 compression: maximum
 
+npmRebuild: false
+nodeGypRebuild: false
+
 win:
   target:
     - target: nsis
@@ -31,7 +34,7 @@ win:
     - target: portable
       arch:
         - x64
-  icon: desktop/icon.png
+  icon: desktop/icon.ico
   artifactName: "${productName}-${version}-${arch}.${ext}"
   # Set to true once you own a code-signing certificate.
   signAndEditExecutable: false
@@ -43,11 +46,9 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: Auto CRM
-  installerIcon: desktop/icon.png
-  uninstallerIcon: desktop/icon.png
+  installerIcon: desktop/icon.ico
+  uninstallerIcon: desktop/icon.ico
   deleteAppDataOnUninstall: false
 
 portable:
   artifactName: "${productName}-${version}-portable.${ext}"
-npmRebuild: false
-nodeGypRebuild: false
