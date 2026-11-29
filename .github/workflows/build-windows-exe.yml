@@ -1,0 +1,78 @@
+name: Build Windows EXE
+
+# Builds the Auto CRM Windows installer on GitHub-hosted runners, so the .exe
+# can be produced without owning a Windows machine.
+#
+# Database: SQLite (better-sqlite3). No database service is needed at runtime —
+# the app creates its own database file and tables on first launch.
+#
+# Trigger manually from the Actions tab (Run workflow), or push a tag like v1.0.0.
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_runtime_version:
+        description: "Node version bundled into the installer"
+        required: false
+        default: "22.14.0"
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows x64 (SQLite)
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Electron toolchain
+        run: npm install --no-save electron@33.2.1 electron-builder@25.1.8
+
+      - name: Build Next.js (standalone)
+        run: npm run build
+
+      - name: Prepare dist-app payload
+        run: node scripts/prepare-standalone.mjs
+
+      - name: Bundle portable Node runtime
+        shell: pwsh
+        run: |
+          $version = "${{ github.event.inputs.node_runtime_version }}"
+          if (-not $version) { $version = "22.14.0" }
+          $zip = "node-v$version-win-x64.zip"
+          Invoke-WebRequest "https://nodejs.org/dist/v$version/$zip" -OutFile $zip -UseBasicParsing
+          Expand-Archive $zip -DestinationPath node-runtime -Force
+          New-Item -ItemType Directory -Force -Path dist-app/runtime | Out-Null
+          Copy-Item "node-runtime/node-v$version-win-x64/node.exe" "dist-app/runtime/node.exe" -Force
+
+      - name: Package Windows executables
+        run: npx electron-builder --win --x64 --publish never
+        env:
+          # electron-builder skips code signing when no certificate is present.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-crm-windows-x64
+          path: |
+            release/*.exe
+            release/latest.yml
+          if-no-files-found: error
+          retention-days: 30

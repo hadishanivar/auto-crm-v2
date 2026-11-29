@@ -1,0 +1,51 @@
+appId: com.autocrm.showroom
+productName: Auto CRM
+copyright: Copyright © 2026 Auto CRM
+
+# Where installers/exe land.
+directories:
+  output: release
+  buildResources: desktop
+
+# The Electron shell itself.
+files:
+  - desktop/main.cjs
+  - desktop/preload.cjs
+  - package.json
+
+# The Next.js standalone payload + DB bootstrap, copied next to the exe.
+extraResources:
+  - from: dist-app
+    to: dist-app
+    filter:
+      - "**/*"
+
+asar: true
+compression: maximum
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: desktop/icon.png
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+  # Set to true once you own a code-signing certificate.
+  signAndEditExecutable: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Auto CRM
+  installerIcon: desktop/icon.png
+  uninstallerIcon: desktop/icon.png
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: "${productName}-${version}-portable.${ext}"
