@@ -27,14 +27,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.14.0
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies without native install scripts
+        run: npm ci --ignore-scripts
 
       - name: Install Electron toolchain
-        run: npm install --no-save electron@33.2.1 electron-builder@25.1.8
+        run: npm install --no-save --ignore-scripts electron@33.2.1 electron-builder@25.1.8
 
       - name: Build Next.js (standalone)
         run: npm run build
@@ -47,9 +47,11 @@ jobs:
         run: |
           $version = "${{ github.event.inputs.node_runtime_version }}"
           if (-not $version) { $version = "22.14.0" }
+
           $zip = "node-v$version-win-x64.zip"
           Invoke-WebRequest "https://nodejs.org/dist/v$version/$zip" -OutFile $zip -UseBasicParsing
           Expand-Archive $zip -DestinationPath node-runtime -Force
+
           New-Item -ItemType Directory -Force -Path dist-app/runtime | Out-Null
           Copy-Item "node-runtime/node-v$version-win-x64/node.exe" "dist-app/runtime/node.exe" -Force
 
