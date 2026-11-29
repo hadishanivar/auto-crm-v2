@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Auto CRM — پنل مدیریت نمایشگاه خودرو",
   "author": "Auto CRM",
+  "main": "desktop/main.cjs",
   "private": true,
   "scripts": {
     "dev": "next dev",
