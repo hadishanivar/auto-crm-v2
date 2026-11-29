@@ -1,5 +1,8 @@
 {
   "name": "nextjs-postgresql-template",
+  "version": "1.0.0",
+  "description": "Auto CRM — پنل مدیریت نمایشگاه خودرو",
+  "author": "Auto CRM",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -27,6 +30,8 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "drizzle-kit": "0.31.10",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.2",
     "postcss": "8.5.23",
