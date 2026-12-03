@@ -4,6 +4,10 @@ node_modules/
 # Next.js
 .next/
 out/
+*.tsbuildinfo
+
+# Temporary tooling and documentation capture data
+.cache/
 
 # Desktop packaging output
 dist-app/
