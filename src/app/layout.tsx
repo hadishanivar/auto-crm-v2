@@ -6,6 +6,7 @@ import "@fontsource/vazirmatn/600.css";
 import "@fontsource/vazirmatn/700.css";
 import "@fontsource/vazirmatn/800.css";
 import "./globals.css";
+import "./ui-refresh.css";
 
 export const metadata: Metadata = {
   title: "اتو CRM | پنل مدیریت نمایشگاه خودرو",

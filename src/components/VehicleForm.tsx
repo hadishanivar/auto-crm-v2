@@ -473,7 +473,7 @@ export default function VehicleForm({ vehicle, brands, contacts, onContactsChang
                   <strong>{uploadingImage ? "در حال آپلود تصاویر..." : "تصاویر را اینجا رها کنید یا کلیک کنید"}</strong>
                   <span>فرمت‌های JPG، PNG، WEBP یا GIF · حداکثر ۵ مگابایت برای هر تصویر</span>
                 </div>
-                {form.images.length > 0 && <div className="uploaded-images">{form.images.map((src, index) => <div className="uploaded-image" key={`${src}-${index}`}><img src={src} alt={`تصویر ${formatNumber(index + 1)} خودرو`} />{index === 0 && <span className="cover-tag">تصویر اصلی</span>}<button type="button" aria-label="حذف تصویر" onClick={() => update("images", form.images.filter((_, imageIndex) => imageIndex !== index))}><Trash2 size={15} /></button></div>)}</div>}
+                {form.images.length > 0 && <div className="uploaded-images">{form.images.map((src, index) => <div className="uploaded-image" key={`${src}-${index}`}><img src={src} alt={`تصویر ${formatNumber(index + 1)} خودرو`} />{index === 0 && <span className="cover-tag">تصویر اصلی</span>}<button type="button" aria-label="حذف تصویر" onClick={(event) => { event.stopPropagation(); update("images", form.images.filter((_, imageIndex) => imageIndex !== index)); }}><Trash2 size={15} /></button></div>)}</div>}
 
                 <div className="form-divider" />
                 <div className="field-group-heading image-group-heading"><div><h3>ویدیوهای خودرو</h3><p>برای نمایش بهتر، ویدیوی کوتاه از بدنه و داخل خودرو اضافه کنید.</p></div><span>{formatNumber(form.videos.length)} از {formatNumber(4)} ویدیو</span></div>
@@ -483,7 +483,7 @@ export default function VehicleForm({ vehicle, brands, contacts, onContactsChang
                   <strong>{uploadingVideo ? "در حال آپلود ویدیوها..." : "ویدیوها را اینجا رها کنید یا کلیک کنید"}</strong>
                   <span>فرمت‌های MP4، WEBM یا MOV · حداکثر ۳۰ مگابایت برای هر ویدیو</span>
                 </div>
-                {form.videos.length > 0 && <div className="uploaded-images video-list">{form.videos.map((src, index) => <div className="uploaded-image video-thumb" key={`${src}-${index}`}><video src={src} muted playsInline preload="metadata" /><span className="cover-tag video-tag"><Film size={11} /> ویدیو {formatNumber(index + 1)}</span><button type="button" aria-label="حذف ویدیو" onClick={() => update("videos", form.videos.filter((_, videoIndex) => videoIndex !== index))}><Trash2 size={15} /></button></div>)}</div>}
+                {form.videos.length > 0 && <div className="uploaded-images video-list">{form.videos.map((src, index) => <div className="uploaded-image video-thumb" key={`${src}-${index}`}><video src={src} muted playsInline preload="metadata" /><span className="cover-tag video-tag"><Film size={11} /> ویدیو {formatNumber(index + 1)}</span><button type="button" aria-label="حذف ویدیو" onClick={(event) => { event.stopPropagation(); update("videos", form.videos.filter((_, videoIndex) => videoIndex !== index)); }}><Trash2 size={15} /></button></div>)}</div>}
               </div>
             )}
           </div>

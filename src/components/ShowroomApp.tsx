@@ -472,8 +472,12 @@ export default function ShowroomApp({ initialVehicles, initialBrands, initialCon
     const link = document.createElement("a");
     link.href = url;
     link.download = `auto-crm-vehicles-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.style.display = "none";
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    // Keep the object URL alive until the browser has started the download.
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
     notify("فایل گزارش خودروها دانلود شد.");
   }
 
@@ -501,7 +505,7 @@ export default function ShowroomApp({ initialVehicles, initialBrands, initialCon
         <div className="page-content">
           {view === "dashboard" && <>
             <div className="page-heading dashboard-heading"><div><div className="eyebrow">نمای کلی نمایشگاه</div><h1>داشبورد</h1><p>آمار و اطلاعات واقعی خودروهای ثبت‌شده در نمایشگاه شما.</p></div><div className="date-pill"><CalendarDays size={17} /> {dateLabel}</div></div>
-            <section className="hero-banner"><div className="hero-copy"><span className="hero-kicker"><span className="hero-kicker-line" /> مدیریت هوشمند نمایشگاه</span><h2>خودروهای شما،<br /><em>همیشه یک قدم جلوتر.</em></h2><p>از ثبت مشخصات تا مدیریت فروش، همه‌چیز اینجاست.</p><button type="button" className="button button-gold hero-button" onClick={() => navigate("form")}>ثبت خودروی جدید <ArrowLeft size={18} /></button></div><div className="hero-decoration"><span>AUTO</span><span>CRM</span></div></section>
+            <section className="hero-banner"><div className="hero-copy"><span className="hero-kicker"><span className="hero-kicker-line" /> مدیریت هوشمند نمایشگاه</span><h2>خودروهای شما،<br /><em>همیشه یک قدم جلوتر.</em></h2><p>از ثبت مشخصات تا مدیریت فروش، همه‌چیز اینجاست.</p><button type="button" className="button button-gold hero-button" onClick={() => navigate("form")}>ثبت خودروی جدید <ArrowLeft size={18} /></button></div><div className="hero-decoration" aria-hidden="true"><CarFront size={76} strokeWidth={1.1} /><span>AUTO CRM</span><span>مدیریت منظم نمایشگاه</span></div></section>
             <div className="stats-grid"><StatCard label="کل خودروها" value={formatNumber(counts.all)} caption="خودروی ثبت‌شده" icon={CarFront} tone="blue" onClick={() => { setStatusFilter("all"); navigate("vehicles"); }} /><StatCard label="آماده فروش" value={formatNumber(counts.available)} caption="خودروی فعال" icon={CheckCircle2} tone="green" onClick={() => { setStatusFilter("available"); navigate("vehicles"); }} /><StatCard label="رزرو شده" value={formatNumber(counts.reserved)} caption="در انتظار فروش" icon={Clock3} tone="amber" onClick={() => { setStatusFilter("reserved"); navigate("vehicles"); }} /><StatCard label="ارزش موجودی" value={formatShortPrice(inventoryValue)} caption="تومان · بدون فروخته‌شده‌ها" icon={Wallet} tone="purple" onClick={() => navigate("reports")} /></div>
             <section className="dashboard-inventory"><div className="section-heading"><div><h2>آخرین خودروهای ثبت‌شده</h2><p>جدیدترین خودروهای واقعی ثبت‌شده در نمایشگاه</p></div><button type="button" className="text-link" onClick={() => { setStatusFilter("all"); navigate("vehicles"); }}>مشاهده همه خودروها <ArrowLeft size={17} /></button></div><div className="table-card"><VehicleTable rows={[...vehicles].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 5)} onView={setSelected} onEdit={openEdit} onDelete={setDeleteTarget} emptyMessage="هنوز خودرویی ثبت نشده است." emptyDescription="اولین خودروی نمایشگاه خود را ثبت کنید تا آمار و فهرست اینجا نمایش داده شود." />{!vehicles.length && <div className="empty-extra"><button className="button button-dark" type="button" onClick={() => navigate("form")}><Plus size={17} /> ثبت اولین خودرو</button></div>}</div></section>
             <div className="dashboard-bottom"><div className="bottom-insight"><div className="bottom-insight-icon"><TrendingUp size={22} /></div><div><strong>نمایشگاهتان را با داده‌های واقعی مدیریت کنید</strong><p>با ثبت هر خودرو، آمار داشبورد و گزارش‌ها به‌صورت زنده به‌روزرسانی می‌شوند.</p></div><button type="button" onClick={() => navigate("reports")}>مشاهده گزارش‌ها <ArrowLeft size={16} /></button></div></div>
